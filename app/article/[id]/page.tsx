@@ -1,9 +1,11 @@
-import { Suspense } from 'react';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import { getArticleById } from '@/lib/supabase/get_data';
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { getArticleById } from "@/lib/supabase/get_data";
 
-// Подкомпонент: здесь выполняются await params и запрос данных
+import { typograf } from "@/lib/typograf";
+// import { useRouter } from 'next/navigation';
+
 async function ArticleContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const article = await getArticleById(id);
@@ -13,36 +15,42 @@ async function ArticleContent({ params }: { params: Promise<{ id: string }> }) {
   }
 
   return (
-    <>
-      <div className={article.color_overlay ? 'bg-yellow-400' : ''}>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className={article.color_overlay ? "bg-yellow-400" : ""}>
         {article.images?.map((image: string) => (
           <img
             key={image}
-            className="w-full h-auto mix-blend-multiply"
+            className="w-full h-full mix-blend-multiply"
             src={image}
             alt="pics description"
           />
         ))}
       </div>
-      <div className="mt-4">
-        <h1 className="text-2xl font-bold">{article.title}</h1>
+      <div className="">
+        <h1>{typograf(article.title)}</h1>
         {article.description && (
-          <p className="mt-2 whitespace-pre-line">{article.description}</p>
+          <p className="pt-4 whitespace-pre-line">
+            {typograf(article.description)}
+          </p>
         )}
-        {article.year_text && (
-          <p className="mt-2 text-sm text-gray-500">{article.year_text}</p>
-        )}
+        {article.year_text && <p className="mt-2">{article.year_text}</p>}
       </div>
-    </>
+    </div>
   );
 }
 
-// Страница: отвечает только за рендеринг статической части и обёртки Suspense
-export default function ArticlePage({params, }: { params: Promise<{ id: string }>; }) {
+export default function ArticlePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   return (
-    <div className="px-2 py-6 max-w-3xl mx-auto">
-      <Link href="/" className="text-sm underline mb-6 inline-block">
-        ← Назад
+    <div className="pb-6 pt-12">
+      <Link
+        href="/"
+        className="text-sm underline underline-offset-4 decoration-yellow-400 mb-6 inline-block"
+      >
+        Назад
       </Link>
 
       <Suspense fallback={<p>Загрузка...</p>}>

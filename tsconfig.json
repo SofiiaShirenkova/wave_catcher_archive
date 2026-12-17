@@ -28,7 +28,9 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
-, "lib/supabase/get_data.jsx", "lib/supabase/get_data.ts"  ],
+    "**/*.mts",
+    "lib/supabase/get_data.jsx",
+    "lib/supabase/get_data.ts"
+  ],
   "exclude": ["node_modules"]
 }
