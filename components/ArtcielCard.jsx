@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { getArchiveData } from "@/lib/supabase/get_data";
 import Link from "next/link";
 
 export default function ArticleCard({

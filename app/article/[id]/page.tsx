@@ -2,9 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getArticleById } from "@/lib/supabase/get_data";
-
 import { typograf } from "@/lib/typograf";
-// import { useRouter } from 'next/navigation';
 
 async function ArticleContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

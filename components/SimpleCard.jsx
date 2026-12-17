@@ -1,9 +1,4 @@
-import Image from "next/image";
-import { getArchiveData } from "@/lib/supabase/get_data";
-import Link from "next/link";
-
 export default function SimpleCard({
-  id,
   images,
   title,
   color_overlay,

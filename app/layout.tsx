@@ -1,6 +1,6 @@
 import "./globals.css";
 import BottomMenu from "@/components/BottomMenu";
-import Footer from "@/components/Footer"
+import Footer from "@/components/Footer";
 import { ibmPlexMono } from "./fonts";
 import { Suspense } from "react";
 import Cursor from "@/components/Cursor";
